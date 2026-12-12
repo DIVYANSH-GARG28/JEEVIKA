@@ -1,25 +1,37 @@
 <div align="center">
 
-<img src="frontend/website/public/assets/logo-jeevika.png" alt="JEEVIKA logo" width="190" />
+<img src="frontend/website/public/assets/logo-jeevika.png" alt="JEEVIKA (जीविका) Logo" width="120" />
 
 <h1>JEEVIKA (जीविका)</h1>
 <h3>Care Stays Connected.</h3>
 
-<p><strong>Algorithms Decide. AI Translates. Humans Authorize. Decisions Stay Accountable.</strong></p>
+<p>
+  <strong>Algorithms Decide. AI Translates. Humans Authorize. Decisions Stay Accountable.</strong>
+</p>
 
-<p>A connected healthcare operations prototype for multilingual intake, outpatient and inpatient care, pharmacy, hospital administration, and follow-up at home.</p>
+<p>
+  A connected healthcare operations prototype for multilingual intake, outpatient and inpatient care, pharmacy, hospital administration, and follow-up at home.
+</p>
 
+<img src="docs/images/banner-jeevika.png" alt="JEEVIKA — Connected Clinical Care, Built to Endure" width="100%" />
 
-[![Vercel showcase](https://img.shields.io/badge/Showcase-Vercel-087466?logo=vercel&logoColor=white)](https://jeevika-beta.vercel.app/)
-[![Platform verification](https://github.com/DIVYANSH-GARG28/JEEVIKA/actions/workflows/ci.yml/badge.svg)](https://github.com/DIVYANSH-GARG28/JEEVIKA/actions/workflows/ci.yml)
-[![React](https://img.shields.io/badge/Web-React_18-154C43?logo=react&logoColor=white)](frontend/website/package.json)
-[![Flutter](https://img.shields.io/badge/Mobile-Flutter-154C43?logo=flutter&logoColor=white)](frontend/app/pubspec.yaml)
-[![Hono](https://img.shields.io/badge/API-Hono-087466?logo=hono&logoColor=white)](backend/package.json)
-[![Cloudflare](https://img.shields.io/badge/Edge-Workers_%2B_D1-A87224?logo=cloudflare&logoColor=white)](backend/wrangler.jsonc)
+<sub>Banner artwork and its embedded test count are from the <a href="https://github.com/Divyanshgupta2580/JEEVIKA">reference project</a>. This repository’s results are in <a href="#performance-and-verification">Engineering verification</a>.</sub>
 
-[Problem](#the-healthcare-problem) · [Product](#product-overview) · [Patient journey](#connected-patient-journey) · [Walkthrough](#visual-walkthrough) · [Engines](#mathematical-engineering) · [AI governance](#ai-governance) · [Stack](#technology-stack) · [Architecture](#system-architecture)
+<br />
 
-[Security](#security-and-privacy) · [Verification](#performance-and-verification) · [Repository](#repository-structure) · [Local setup](#local-setup) · [Release status](#deployment-status) · [Roadmap](#roadmap) · [Contributors](#contributors-and-project-information)
+[![Showcase](https://img.shields.io/badge/Showcase-jeevika--beta.vercel.app-0F766E?logo=vercel&logoColor=white)](https://jeevika-beta.vercel.app/)
+[![CI status](https://github.com/DIVYANSH-GARG28/JEEVIKA/actions/workflows/ci.yml/badge.svg)](https://github.com/DIVYANSH-GARG28/JEEVIKA/actions/workflows/ci.yml)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers_%2B_D1-F38020?logo=cloudflare&logoColor=white)](backend/wrangler.jsonc)
+[![TypeScript Strict](https://img.shields.io/badge/TypeScript-7.0_Strict-3178C6?logo=typescript&logoColor=white)](tsconfig.json)
+[![React 18](https://img.shields.io/badge/Web-React_18-149ECA?logo=react&logoColor=white)](frontend/website/package.json)
+[![Flutter](https://img.shields.io/badge/Mobile-Flutter-02569B?logo=flutter&logoColor=white)](frontend/app/pubspec.yaml)
+[![Hono API](https://img.shields.io/badge/API-Hono_4.13-E36002?logo=hono&logoColor=white)](backend/package.json)
+
+[Showcase](https://jeevika-beta.vercel.app/) · [The Problem](#the-healthcare-problem) · [Product Overview](#product-overview) · [Visual Walkthrough](#visual-walkthrough) · [Algorithms](#mathematical-engineering) · [AI Governance](#ai-governance) · [Tech Stack](#technology-stack) · [Architecture](#system-architecture) · [Security](#security-and-privacy) · [Verification](#performance-and-verification) · [Run Locally](#local-setup)
+
+[Patient Journey](#connected-patient-journey) · [Repository](#repository-structure) · [Release Status](#deployment-status) · [Roadmap](#roadmap) · [Contributors](#contributors-and-project-information)
+
+<br />
 
 <img src="docs/images/continuity-loop.svg" alt="Illustration of the care journey from intake to recovery and review" width="100%" />
 
@@ -92,21 +104,27 @@ The gallery uses the target repository's screens with demonstration data. New de
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <a href="docs/screenshots/readme-startup.png"><img src="docs/screenshots/readme-startup.png" alt="Startup loading screen" width="100%" /></a><br />
-      <strong>Startup loading screen</strong><br />
-      <sub>Enhanced splash from the local loading-screen patch.</sub>
-    </td>
-    <td width="50%" valign="top">
       <a href="docs/screenshots/readme-landing.png"><img src="docs/screenshots/readme-landing.png" alt="Public landing page" width="100%" /></a><br />
       <strong>Public landing page</strong><br />
       <sub>Entry points for intake, clinical operations, pharmacy, and care at home.</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="docs/screenshots/readme-kiosk.png"><img src="docs/screenshots/readme-kiosk.png" alt="Multilingual kiosk" width="100%" /></a><br />
       <strong>Multilingual kiosk</strong><br />
       <sub>Language selection and a separate emergency access path.</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>Startup and kiosk token receipt</strong></summary>
+
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/readme-startup.png"><img src="docs/screenshots/readme-startup.png" alt="Startup loading screen" width="100%" /></a><br />
+      <strong>Startup loading screen</strong><br />
+      <sub>Enhanced splash from the local loading-screen patch.</sub>
     </td>
     <td width="50%" valign="top">
       <a href="docs/screenshots/readme-triage-token.png"><img src="docs/screenshots/readme-triage-token.png" alt="Synthetic OPD token receipt" width="100%" /></a><br />
@@ -115,6 +133,8 @@ The gallery uses the target repository's screens with demonstration data. New de
     </td>
   </tr>
 </table>
+
+</details>
 
 <details>
 <summary><strong>Patient authentication in Flutter Web</strong></summary>
@@ -625,7 +645,7 @@ Read the [progress tracker](docs/PROGRESS.md) and [release blockers](docs/produc
 <div align="center">
 
 <strong>JEEVIKA · जीविका</strong><br />
-<em>Care Stays Connected.</em><br /><br />
+<em>Care Stays Connected. Decisions Stay Accountable.</em><br /><br />
 <img src="frontend/website/public/assets/logo-jeevika.png" alt="JEEVIKA logo" width="120" />
 
 </div>
