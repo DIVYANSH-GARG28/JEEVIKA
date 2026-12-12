@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm ci && cd frontend/website && npm ci && cd ../.. && npm run integration:build",
+  "outputDirectory": "dist/integration",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.ts" },
+    { "source": "/healthz", "destination": "/api/index.ts" }
+  ]
+}
