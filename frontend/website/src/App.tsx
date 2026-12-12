@@ -733,6 +733,10 @@ interface ErrorBoundaryState {
     error: Error | null;
 }
 
+function dismissInitialLoading() {
+    document.getElementById('jvk-startup')?.dispatchEvent(new Event('jvk:startup-complete'));
+}
+
 class WorkspaceErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     constructor(props: ErrorBoundaryProps) {
         super(props);
@@ -745,6 +749,7 @@ class WorkspaceErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundary
 
     componentDidCatch(error: Error, errorInfo: ErrorInfo) {
         console.error('Workspace crash caught by ErrorBoundary:', error, errorInfo);
+        dismissInitialLoading();
     }
 
     handleReload = () => {
@@ -796,9 +801,20 @@ function Main() {
     );
 }
 
+function InitialLoadHandoff() {
+    const { loading } = useHospital();
+
+    useEffect(() => {
+        if (!loading) dismissInitialLoading();
+    }, [loading]);
+
+    return null;
+}
+
 function App() {
     return (
         <HospitalProvider>
+            <InitialLoadHandoff />
             <Main />
         </HospitalProvider>
     )

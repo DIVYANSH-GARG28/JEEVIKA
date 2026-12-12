@@ -6,9 +6,349 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Jeevika connected clinical and hospital operations workspaces" />
     <title>Jeevika | Connected care</title>
+    <style>
+      html:has(#jvk-startup:not([data-leaving])) {
+        overflow: hidden;
+      }
+
+      #jvk-startup {
+        --jvk-ink: #154c43;
+        --jvk-teal: #087466;
+        --jvk-gold: #e8b64f;
+        position: fixed;
+        z-index: 2147483647;
+        inset: 0;
+        isolation: isolate;
+        overflow: hidden;
+        color: var(--jvk-ink);
+        background:
+          radial-gradient(ellipse at 8% 9%, #dce9dfad, transparent 34%),
+          radial-gradient(ellipse at 94% 14%, #f6e5bc75, transparent 40%),
+          radial-gradient(ellipse at 50% 46%, #fcfbf6, #f8f5ec 74%);
+      }
+
+      #jvk-startup [hidden],
+      #jvk-startup[data-error] .jvk-startup-loading {
+        display: none;
+      }
+
+      #jvk-startup[data-leaving] {
+        pointer-events: none;
+      }
+
+      #jvk-startup[data-error] * {
+        animation: none;
+      }
+
+      .jvk-startup-center {
+        position: absolute;
+        inset: 46% auto auto 50%;
+        transform: translate(-50%, -50%);
+        width: min(84vw, clamp(14.5rem, 25vw, 29rem));
+        display: grid;
+        justify-items: center;
+        gap: clamp(0.65rem, 2.25vh, 1.6rem);
+        text-align: center;
+        font: 400 clamp(1.15rem, 0.85rem + 0.9vw, 2.15rem) / 1.28 Georgia, "Times New Roman", serif;
+      }
+
+      .jvk-startup-logo {
+        display: block;
+        width: 100%;
+        height: auto;
+        animation: jvk-startup-breathe 5.6s ease-in-out infinite;
+      }
+
+      #jvk-startup p {
+        margin: 0;
+      }
+
+      .jvk-startup-loading {
+        width: 100%;
+        display: grid;
+        gap: clamp(0.55rem, 1.8vh, 1.25rem);
+      }
+
+      .jvk-startup-track {
+        overflow: hidden;
+        height: clamp(0.32rem, 0.62vw, 0.55rem);
+        border-radius: 1rem;
+        background: #dedbcc;
+        box-shadow: inset 0 1px 2px #154c4315;
+      }
+
+      .jvk-startup-track::before {
+        content: "";
+        display: block;
+        width: 36%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--jvk-teal) 12%, #74a184 52%, var(--jvk-gold) 92%);
+        animation: jvk-startup-sweep 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+      }
+
+      .jvk-startup-waves {
+        position: absolute;
+        bottom: -4px;
+        left: -6%;
+        width: 112%;
+        height: clamp(4rem, 16%, 12rem);
+      }
+
+      .jvk-startup-waves path {
+        animation: jvk-startup-wave 19s ease-in-out infinite alternate;
+      }
+
+      .jvk-startup-waves path + path {
+        animation: jvk-startup-wave 24s ease-in-out infinite alternate-reverse;
+      }
+
+      .jvk-startup-scene {
+        position: absolute;
+        bottom: clamp(1.5rem, 8%, 6.5rem);
+        width: min(26vw, clamp(6.25rem, 16vw, 17rem));
+        height: auto;
+        max-height: 27%;
+        color: #3c7970;
+      }
+
+      .jvk-startup-hospital { left: clamp(1rem, 6vw, 8rem); }
+      .jvk-startup-monitor { right: clamp(1rem, 6vw, 8rem); }
+
+      .jvk-startup-cross,
+      .jvk-startup-led {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: jvk-startup-pulse 3.8s ease-in-out infinite;
+      }
+
+      .jvk-startup-window {
+        animation: jvk-startup-light 5.4s ease-in-out infinite both;
+        animation-delay: var(--jvk-delay, 0s);
+      }
+
+      .jvk-startup-trace {
+        animation: jvk-startup-ecg 2.5s linear infinite;
+      }
+
+      .jvk-startup-screen {
+        animation: jvk-startup-light 5s ease-in-out infinite alternate;
+      }
+
+      .jvk-startup-symbol {
+        position: absolute;
+        top: var(--jvk-y);
+        left: var(--jvk-x);
+        width: clamp(1.15rem, 4.2vw, 4.5rem);
+        height: auto;
+        color: var(--jvk-color, #337d71);
+        opacity: 0.18;
+        animation: jvk-startup-float 8s ease-in-out infinite alternate;
+        animation-delay: var(--jvk-delay);
+      }
+
+      .jvk-startup-retry {
+        margin-top: 0.85rem;
+        padding: 0.55rem 0.9rem;
+        border: 1px solid var(--jvk-ink);
+        border-radius: 0.4rem;
+        background: var(--jvk-ink);
+        color: #fffdf5;
+        font: 600 0.9rem / 1.3 system-ui, sans-serif;
+        cursor: pointer;
+      }
+
+      .jvk-startup-retry:focus-visible {
+        outline: 2px solid var(--jvk-ink);
+        outline-offset: 3px;
+      }
+
+      @keyframes jvk-startup-breathe {
+        50% { transform: scale(1.025); }
+      }
+
+      @keyframes jvk-startup-sweep {
+        to { transform: translateX(177.78%); }
+      }
+
+      @keyframes jvk-startup-wave {
+        from { transform: translateX(-2.5%); }
+        to { transform: translateX(2.5%); }
+      }
+
+      @keyframes jvk-startup-pulse {
+        50% { opacity: 0.68; transform: scale(1.12); }
+      }
+
+      @keyframes jvk-startup-light {
+        0%, 100% { opacity: 0.26; }
+        42%, 56% { opacity: 0.9; }
+      }
+
+      @keyframes jvk-startup-ecg {
+        to { transform: translateX(-88px); }
+      }
+
+      @keyframes jvk-startup-float {
+        from { transform: translateY(-4px) rotate(-6deg); }
+        to { transform: translateY(10px) rotate(4deg); }
+      }
+
+      @media (max-width: 600px) {
+        .jvk-startup-scene { bottom: 9%; }
+        .jvk-startup-symbol { opacity: 0.15; }
+      }
+
+      @media (max-height: 430px) and (orientation: landscape) {
+        .jvk-startup-center {
+          inset-block-start: 45%;
+          width: clamp(9rem, 24vw, 13rem);
+        }
+
+        .jvk-startup-scene { bottom: 5%; }
+        .jvk-startup-waves { height: 20%; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #jvk-startup *,
+        #jvk-startup *::before {
+          animation: none;
+        }
+      }
+    </style>
+    <noscript><style>#jvk-startup { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" inert></div>
+    <noscript><p>Enable JavaScript to open JEEVIKA.</p></noscript>
+    <div id="jvk-startup">
+      <svg class="jvk-startup-waves" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M-70 74C190 5 395 36 645 110S1125 48 1510 76V200H-70Z" fill="#499786" opacity=".54" />
+        <path d="M-70 149C220 150 480 50 732 105S1220 110 1510 89V200H-70Z" fill="#e8b64f" opacity=".45" />
+      </svg>
+      <svg class="jvk-startup-scene jvk-startup-hospital" viewBox="0 0 260 176" aria-hidden="true" focusable="false">
+        <ellipse cx="130" cy="160" rx="116" ry="10" fill="#487d6d" opacity=".14" />
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M40 153V80h56v73m68 0V80h56v73" fill="#e0ebe1" />
+          <path d="M93 153V47a5 5 0 0 1 5-5h64a5 5 0 0 1 5 5v106" fill="#f5f5e8" />
+          <path d="M87 48h86M35 79h58m74 0h58M29 153h202" fill="none" />
+          <path d="M103 152v-29a4 4 0 0 1 4-4h46a4 4 0 0 1 4 4v29" fill="#bad5c9" />
+          <path d="M130 119v33m-20-7h6m28 0h6M97 119h66" fill="none" />
+          <circle cx="130" cy="66" r="14" fill="#dcece2" stroke="none" />
+          <path class="jvk-startup-cross" d="M127 57h6v6h6v6h-6v6h-6v-6h-6v-6h6Z" fill="#087466" stroke="none" />
+          <g fill="#c4d9cf" stroke-width="1.5">
+            <rect x="52" y="92" width="27" height="15" rx="2" />
+            <rect x="52" y="119" width="27" height="15" rx="2" />
+            <rect x="104" y="88" width="19" height="17" rx="2" />
+            <rect x="137" y="88" width="19" height="17" rx="2" />
+            <rect x="181" y="92" width="27" height="15" rx="2" />
+            <rect x="181" y="119" width="27" height="15" rx="2" />
+          </g>
+          <g fill="#efc56f" stroke="none">
+            <rect class="jvk-startup-window" x="54" y="94" width="23" height="11" rx="1" style="--jvk-delay:-.4s" />
+            <rect class="jvk-startup-window" x="54" y="121" width="23" height="11" rx="1" style="--jvk-delay:-1.1s" />
+            <rect class="jvk-startup-window" x="106" y="90" width="15" height="13" rx="1" style="--jvk-delay:-1.8s" />
+            <rect class="jvk-startup-window" x="139" y="90" width="15" height="13" rx="1" style="--jvk-delay:-2.5s" />
+            <rect class="jvk-startup-window" x="183" y="94" width="23" height="11" rx="1" style="--jvk-delay:-3.2s" />
+            <rect class="jvk-startup-window" x="183" y="121" width="23" height="11" rx="1" style="--jvk-delay:-3.9s" />
+          </g>
+          <path d="M19 151v-27m0 15c-13-1-17-7-16-16 10 2 14 6 16 16Zm0-9c0-11 5-17 13-19 1 9-5 16-13 19Zm219 22v-29m0 16c-11-3-14-10-13-17 8 2 12 7 13 17Zm0-8c1-13 7-19 16-20 0 10-6 17-16 20Z" fill="#a4c7ad" stroke-width="1.5" />
+          <path d="M10 153h18l-2 11H12Zm221 0h15l-2 11h-11Z" fill="#e5ca91" stroke-width="1.5" />
+        </g>
+      </svg>
+      <svg class="jvk-startup-scene jvk-startup-monitor" viewBox="0 0 260 176" aria-hidden="true" focusable="false">
+        <defs><clipPath id="jvk-startup-screen-clip"><rect x="42" y="48" width="176" height="76" rx="7" /></clipPath></defs>
+        <ellipse cx="130" cy="160" rx="114" ry="10" fill="#487d6d" opacity=".14" />
+        <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M115 136h30v23h-30z" fill="#bad5c9" />
+          <rect x="87" y="154" width="86" height="10" rx="5" fill="#e2ebe0" />
+          <rect x="26" y="31" width="208" height="108" rx="14" fill="#f0f3e8" />
+          <rect x="42" y="48" width="176" height="76" rx="7" fill="#154c43" />
+        </g>
+        <g clip-path="url(#jvk-startup-screen-clip)">
+          <rect class="jvk-startup-screen" x="42" y="48" width="176" height="76" fill="#2c6559" />
+          <path d="M42 67h176M42 86h176M42 105h176M64 48v76m22-76v76m22-76v76m22-76v76m22-76v76m22-76v76m22-76v76" stroke="#a5d4ba" opacity=".21" />
+          <path class="jvk-startup-trace" d="M42 89h18l5-6 6 6h6l6-23 7 38 7-15h10l5-5 8 5h10h18l5-6 6 6h6l6-23 7 38 7-15h10l5-5 8 5h10h18l5-6 6 6h6l6-23 7 38 7-15h10l5-5 8 5h10" fill="none" stroke="#b6e3bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+        <circle class="jvk-startup-led" cx="211" cy="39.5" r="3" fill="#d49e43" />
+        <path d="M119 132h22" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <svg class="jvk-startup-symbol" style="--jvk-x:15%;--jvk-y:22%;--jvk-delay:-3s" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M8 4H6a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V6a2 2 0 0 0-2-2h-2m-2 13v3a7.5 7.5 0 0 0 15 0v-3" /><circle cx="25" cy="14" r="3" />
+      </svg>
+      <svg class="jvk-startup-symbol" style="--jvk-x:74%;--jvk-y:17%;--jvk-delay:-6s;--jvk-color:#a1712e" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M13 5h6v8h8v6h-8v8h-6v-8H5v-6h8Z" />
+      </svg>
+      <svg class="jvk-startup-symbol" style="--jvk-x:85%;--jvk-y:47%;--jvk-delay:-1s" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M16 27 5 16a6.5 6.5 0 0 1 9-9l2 2 2-2a6.5 6.5 0 0 1 9 9Z" /><path d="M8 16h4l2-5 3 9 2-4h5" />
+      </svg>
+      <svg class="jvk-startup-symbol" style="--jvk-x:7%;--jvk-y:53%;--jvk-delay:-5s;--jvk-color:#a1712e" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true" focusable="false">
+        <rect x="10" y="3" width="12" height="26" rx="6" transform="rotate(44 16 16)" /><path d="m12 12 8 8" />
+      </svg>
+      <svg class="jvk-startup-symbol" style="--jvk-x:38%;--jvk-y:70%;--jvk-delay:-2s" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <rect x="12" y="4" width="8" height="5" rx="1" /><path d="M12 6H8a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-4m-9 9h10m-10 5h7" />
+      </svg>
+      <div class="jvk-startup-center">
+        <img class="jvk-startup-logo" src="/assets/logo-jeevika.png" alt="JEEVIKA" width="420" height="140" />
+        <div class="jvk-startup-loading">
+          <p id="jvk-startup-message" role="status">Preparing connected care...</p>
+          <div class="jvk-startup-track" role="progressbar" aria-labelledby="jvk-startup-message"></div>
+        </div>
+        <div id="jvk-startup-recovery" hidden>
+          <p role="alert">JEEVIKA could not finish starting.</p>
+          <button class="jvk-startup-retry" type="button">Reload website</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const splash = document.getElementById('jvk-startup');
+        const recovery = document.getElementById('jvk-startup-recovery');
+        const timeout = window.setTimeout(showRecovery, 20000);
+
+        function stopWatchingStartup() {
+          window.clearTimeout(timeout);
+          window.removeEventListener('error', handleModuleError, true);
+        }
+
+        function showRecovery() {
+          stopWatchingStartup();
+          splash.setAttribute('data-error', '');
+          recovery.hidden = false;
+        }
+
+        function handleModuleError(event) {
+          if (event.target instanceof HTMLScriptElement && event.target.type === 'module') {
+            showRecovery();
+          }
+        }
+
+        window.addEventListener('error', handleModuleError, true);
+        recovery.querySelector('button').addEventListener('click', () => window.location.reload());
+        splash.addEventListener('jvk:startup-complete', () => {
+          stopWatchingStartup();
+          splash.setAttribute('data-leaving', '');
+          splash.inert = true;
+          document.getElementById('root').inert = false;
+
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            splash.remove();
+            return;
+          }
+
+          const fadeDuration = 240;
+          const fade = splash.animate({ opacity: [1, 0] }, { duration: fadeDuration, easing: 'ease-out', fill: 'forwards' });
+          const cleanup = window.setTimeout(removeSplash, fadeDuration + 60);
+
+          function removeSplash() {
+            window.clearTimeout(cleanup);
+            splash.remove();
+          }
+
+          fade.finished.then(removeSplash, removeSplash);
+        }, { once: true });
+      })();
+    </script>
     <script type="module" src="/src/erp.tsx"></script>
   </body>
 </html>
