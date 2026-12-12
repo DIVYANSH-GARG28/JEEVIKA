@@ -9,7 +9,6 @@
 
 <p>A connected healthcare operations prototype for multilingual intake, outpatient and inpatient care, pharmacy, hospital administration, and follow-up at home.</p>
 
-<img src="docs/images/banner-jeevika.svg" alt="JEEVIKA continuity-of-care banner" width="100%" />
 
 [![Vercel showcase](https://img.shields.io/badge/Showcase-Vercel-087466?logo=vercel&logoColor=white)](https://jeevika-beta.vercel.app/)
 [![Platform verification](https://github.com/DIVYANSH-GARG28/JEEVIKA/actions/workflows/ci.yml/badge.svg)](https://github.com/DIVYANSH-GARG28/JEEVIKA/actions/workflows/ci.yml)
