@@ -872,9 +872,9 @@ export function HospitalDashboard({ onSelectClinic }: HospitalDashboardProps) {
                     <Dialog open={isAuditModalOpen} onOpenChange={setIsAuditModalOpen}>
                         <DialogTrigger asChild>
                             <Button
-                                variant="outline"
+                                variant="ghost"
                                 size="sm"
-                                className="text-xs bg-slate-800 border-slate-600 text-slate-100 hover:text-white hover:bg-slate-700 h-8 px-3 rounded-lg font-medium shadow-xs"
+                                className="text-xs bg-slate-800 border border-slate-600 text-slate-100 hover:text-white hover:bg-slate-700 h-8 px-3 rounded-lg font-medium shadow-xs"
                             >
                                 Inspector
                             </Button>

@@ -37,13 +37,27 @@ const ClinicOperations: React.FC = () => {
                             ))}
                         </ul>
                     </div>
-                    <div className="md:w-1/2 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 bg-slate-100 relative group">
-                        <div className="absolute inset-0 bg-primary/5 mix-blend-overlay group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"></div>
-                        <img
-                            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800"
-                            alt="Clinic Operations"
-                            className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
-                        />
+                    <div className="md:w-1/2 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 bg-gradient-to-br from-emerald-50 via-white to-cyan-50 p-8 relative group">
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Live Clinic POS</span>
+                                <span className="text-xs font-mono text-slate-500">FEFO · GST Ready</span>
+                            </div>
+                            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-2">
+                                <div className="flex justify-between text-sm font-semibold text-slate-800">
+                                    <span>Amoxicillin 500mg (Batch #A402)</span>
+                                    <span className="text-emerald-600">₹145.00</span>
+                                </div>
+                                <div className="flex justify-between text-xs text-slate-500">
+                                    <span>Exp: 11/2027 · Stock: 142 units</span>
+                                    <span>Auto-depleted</span>
+                                </div>
+                            </div>
+                            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 flex items-center justify-between">
+                                <span className="text-sm font-medium text-slate-700">Consultation + Pharmacy Total</span>
+                                <span className="text-lg font-bold text-slate-900">₹645.00</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

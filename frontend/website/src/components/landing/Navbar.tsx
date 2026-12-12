@@ -76,11 +76,12 @@ const Navbar: React.FC = () => {
     <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-3 border-b border-slate-100' : 'bg-white py-4 border-b border-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <Link to="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2 shrink-0">
             <img
               src="/assets/logo-jeevika.png"
               alt="Jeevika Healthcare"
               className="h-9 md:h-10 w-auto object-contain"
+              style={{ height: '38px', width: 'auto', maxHeight: '40px' }}
             />
           </Link>
 

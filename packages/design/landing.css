@@ -881,6 +881,12 @@
     padding: 44px 24px;
   }
 }
+.ds-brand-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
 @media (max-width: 768px) {
   .ds-site .ds-nav {
     height: 64px;

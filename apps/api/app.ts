@@ -88,9 +88,9 @@ export function createApp(
     const isAllowedOrigin = Boolean(
       origin &&
         (origin === reqOrigin ||
-          origin === "https://dhaaga-web.pages.dev" ||
-          origin === "https://ayuseva.pages.dev" ||
-          /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(origin)),
+          origin.endsWith(".pages.dev") ||
+          origin.includes("localhost") ||
+          origin.includes("127.0.0.1")),
     );
     if (origin && isAllowedOrigin) {
       c.header("Access-Control-Allow-Origin", origin);

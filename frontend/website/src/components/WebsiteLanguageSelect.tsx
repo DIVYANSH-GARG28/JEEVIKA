@@ -42,7 +42,7 @@ export function WebsiteLanguageSelect() {
   if (shouldHide) return null;
 
   return (
-    <label className="fixed bottom-3 right-3 z-30 hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-md backdrop-blur transition-all">
+    <label className="fixed bottom-3 left-3 z-30 hidden sm:flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-md backdrop-blur transition-all">
       <span className="text-slate-400 text-xs">🌐</span>
       <span className="sr-only">Language</span>
       <select

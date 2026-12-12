@@ -37,13 +37,27 @@ const HospitalCommandCenter: React.FC = () => {
                             ))}
                         </ul>
                     </div>
-                    <div className="md:w-1/2 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 bg-slate-100 relative group">
-                        <div className="absolute inset-0 bg-primary/5 mix-blend-overlay group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"></div>
-                        <img
-                            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=800"
-                            alt="Hospital Command Center"
-                            className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700"
-                        />
+                    <div className="md:w-1/2 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/50 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 p-8 text-white relative group">
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between">
+                                <span className="text-xs font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/80 border border-cyan-700/50 px-3 py-1 rounded-full">HQ Command Center</span>
+                                <span className="text-xs font-mono text-emerald-400">● 12 Clinics Online</span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                                <div className="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                                    <div className="text-xs text-slate-300">Network Revenue</div>
+                                    <div className="text-xl font-bold mt-1">₹14.8L</div>
+                                </div>
+                                <div className="bg-white/10 rounded-xl p-3.5 border border-white/10">
+                                    <div className="text-xs text-slate-300">Audit Integrity</div>
+                                    <div className="text-xl font-bold text-emerald-400 mt-1">100% Verified</div>
+                                </div>
+                            </div>
+                            <div className="bg-white/5 rounded-xl p-3.5 border border-white/10 text-xs text-slate-300 flex justify-between">
+                                <span>Cross-Clinic Stock Sync</span>
+                                <span className="text-cyan-300 font-mono">Active</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
